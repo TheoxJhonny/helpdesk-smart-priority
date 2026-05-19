@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const controller = require('../controllers/ticketController');
+const validarTicket = require('../middlewares/validationMiddleware');
+const requiereLogin = require('../middlewares/authMiddleware');
+router.get('/tickets', requiereLogin, controller.listar);
+router.get('/tickets/:id', requiereLogin, controller.detalle);
+router.post('/tickets', requiereLogin, validarTicket, controller.crear);
+router.put('/tickets/:id', requiereLogin, validarTicket, controller.actualizar);
+router.delete('/tickets/:id', requiereLogin, controller.eliminar);
+module.exports = router;

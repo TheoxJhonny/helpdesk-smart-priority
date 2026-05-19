@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelpDesk Smart Priority</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loginView" class="login-view">
+      <div class="login-card">
+        <div class="brand-block">
+          <div class="logo">HD</div>
+          <div>
+            <h1>HelpDesk Smart Priority</h1>
+            <p>Acceso administrador</p>
+          </div>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label>Usuario<input type="text" id="usuario" placeholder="admin" required /></label>
+          <label>Contraseña<input type="password" id="password" placeholder="1234" required /></label>
+          <button class="primary-btn" type="submit">Ingresar</button>
+          <p id="loginMsg" class="message"></p>
+        </form>
+      </div>
+      <div class="hero-panel">
+        <span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span>
+        <h2>Priorización automática para soporte técnico</h2>
+        <p>Gestiona solicitudes, calcula prioridad y controla el estado de cada caso desde una interfaz moderna.</p>
+      </div>
+    </section>
+
+    <section id="adminView" class="admin-view hidden">
+      <aside class="sidebar">
+        <div class="logo big">HD</div>
+        <h2>Administrador</h2>
+        <p>Panel de tickets</p>
+        <button id="logoutBtn" class="ghost-btn">Cerrar sesión</button>
+      </aside>
+
+      <section class="dashboard">
+        <header class="topbar">
+          <div><h1>Gestión de tickets</h1><p>Formulario → Backend → MySQL → Respuesta</p></div>
+          <div class="stat-card"><span id="totalTickets">0</span><small>Tickets</small></div>
+        </header>
+
+        <div class="content-grid">
+          <form id="ticketForm" class="panel form-grid">
+            <h2 id="formTitle">Registrar ticket</h2>
+            <input type="hidden" id="ticketId" />
+            <label>Nombre solicitante<input id="nombreSolicitante" required /></label>
+            <label>Correo<input id="correo" type="email" required /></label>
+            <label>Categoría<select id="categoria"><option>hardware</option><option>software</option><option>red</option><option>cuenta</option><option>otro</option></select></label>
+            <label>Impacto<select id="impacto"><option>bajo</option><option>medio</option><option>alto</option></select></label>
+            <label>Urgencia<select id="urgencia"><option>baja</option><option>media</option><option>alta</option></select></label>
+            <label>Tiempo estimado (horas)<input id="tiempoEstimado" type="number" min="0.5" step="0.5" required /></label>
+            <label>Estado<select id="estado"><option>pendiente</option><option>en proceso</option><option>resuelto</option></select></label>
+            <label class="full">Descripción<textarea id="descripcion" required></textarea></label>
+            <div class="actions full">
+              <button class="primary-btn" type="submit">Guardar ticket</button>
+              <button class="ghost-btn" id="cancelEdit" type="button">Cancelar edición</button>
+            </div>
+            <p id="formMsg" class="message full"></p>
+          </form>
+
+          <section class="panel list-panel">
+            <div class="list-head"><h2>Listado de tickets</h2><input id="searchInput" placeholder="Buscar por nombre, correo o categoría" /></div>
+            <div id="ticketsList" class="tickets-list"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

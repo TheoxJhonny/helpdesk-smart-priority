@@ -1,0 +1,23 @@
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "usuario": "admin",
+  "password": "1234"
+}
+
+GET http://localhost:3000/api/tickets
+
+POST http://localhost:3000/api/tickets
+Content-Type: application/json
+
+{
+  "nombreSolicitante": "Ana Torres",
+  "correo": "ana.torres@institucion.cl",
+  "categoria": "red",
+  "descripcion": "No tiene conexión a internet en la sala de clases.",
+  "impacto": "alto",
+  "urgencia": "alta",
+  "tiempoEstimado": 2,
+  "estado": "pendiente"
+}
